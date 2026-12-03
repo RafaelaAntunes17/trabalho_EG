@@ -1,0 +1,34 @@
+project "Xadrez";
+
+// Tabuleiro de xadrez: um for dentro de outro for, com um if/else lá dentro.
+// Serve para mostrar no CFG dois ciclos encaixados.
+
+let n = 8;                 // casas por lado
+
+material branco { diffuse white;                  lighting per_vertex; }
+material azul   { diffuse rgb(0.0, 0.34, 0.72);   lighting per_vertex; }
+
+scene xadrez {
+    for i in 0..n {
+        for j in 0..n {
+            if (i + j) % 2 == 0 {
+                box casa : branco { scale (1, 0.2, 1); translate (i, 0, j); }
+            } else {
+                box casa : azul   { scale (1, 0.2, 1); translate (i, 0, j); }
+            }
+        }
+    }
+}
+
+camera cam {
+    position (12, 10, 12);
+    look_at  (4, 0, 4);
+}
+
+light sol directional { direction (-1, -2, -1); }
+
+pass render {
+    draw   xadrez;
+    camera cam;
+    lights sol;
+}

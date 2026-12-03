@@ -1,0 +1,252 @@
+<?xml version="1.0" ?>
+<!-- Gerado por gen_solar.py: edita o script em vez deste ficheiro. -->
+<project name="SistemaSolar" width="1080" height="720">
+    <assets>
+        <scenes>
+            <scene name="Solar">
+                <geometry name="Sun" type="SPHERE" material="sun" SLICES="48" STACKS="48">
+                    <TRANSLATE x="0" y="0" z="0" />
+                    <ROTATE x="0" y="1" z="0" w="0" />
+                    <SCALE x="3" y="3" z="3" />
+                </geometry>
+                <geometry name="Mercury" type="SPHERE" material="mercury" SLICES="48" STACKS="48">
+                    <TRANSLATE x="2.312675" y="0" z="3.263669" />
+                    <ROTATE x="0" y="1" z="0" w="305.321853" />
+                    <SCALE x="0.040662" y="0.040662" z="0.040662" />
+                </geometry>
+                <geometry name="Venus" type="SPHERE" material="venus" SLICES="48" STACKS="48">
+                    <TRANSLATE x="0.183024" y="0" z="-4.996649" />
+                    <ROTATE x="0" y="1" z="0" w="87.902229" />
+                    <SCALE x="0.100863" y="0.100863" z="0.100863" />
+                </geometry>
+                <geometry name="Earth" type="SPHERE" material="earth" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-1.988508" y="0" z="-5.127947" />
+                    <ROTATE x="0" y="1" z="0" w="111.195226" />
+                    <SCALE x="0.106183" y="0.106183" z="0.106183" />
+                </geometry>
+                <geometry name="Moon" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-1.808661" y="0" z="-5.047327" />
+                    <ROTATE x="0" y="1" z="0" w="335.854832" />
+                    <SCALE x="0.028958" y="0.028958" z="0.028958" />
+                </geometry>
+                <geometry name="Mars" type="SPHERE" material="mars" SLICES="48" STACKS="48">
+                    <TRANSLATE x="6.539866" y="0" z="2.496029" />
+                    <ROTATE x="0" y="1" z="0" w="339.109965" />
+                    <SCALE x="0.056492" y="0.056492" z="0.056492" />
+                </geometry>
+                <geometry name="Jupiter" type="SPHERE" material="jupiter" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-5.485741" y="0" z="15.030191" />
+                    <ROTATE x="0" y="1" z="0" w="249.948854" />
+                    <SCALE x="1.165183" y="1.165183" z="1.165183" />
+                </geometry>
+                <geometry name="Io" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-5.21098" y="0" z="17.843761" />
+                    <ROTATE x="0" y="1" z="0" w="275.577583" />
+                    <SCALE x="0.03036" y="0.03036" z="0.03036" />
+                </geometry>
+                <geometry name="Europa" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-2.700145" y="0" z="14.402101" />
+                    <ROTATE x="0" y="1" z="0" w="12.706429" />
+                    <SCALE x="0.026013" y="0.026013" z="0.026013" />
+                </geometry>
+                <geometry name="Ganymede" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-4.373209" y="0" z="12.716704" />
+                    <ROTATE x="0" y="1" z="0" w="64.317563" />
+                    <SCALE x="0.043853" y="0.043853" z="0.043853" />
+                </geometry>
+                <geometry name="Callisto" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-5.648569" y="0" z="17.696993" />
+                    <ROTATE x="0" y="1" z="0" w="266.50602" />
+                    <SCALE x="0.040172" y="0.040172" z="0.040172" />
+                </geometry>
+                <geometry name="Saturn" type="SPHERE" material="saturn" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-26.795049" y="0" z="-3.320445" />
+                    <ROTATE x="0" y="1" z="0" w="172.935914" />
+                    <SCALE x="0.970533" y="0.970533" z="0.970533" />
+                </geometry>
+                <geometry name="SaturnRings" type="SPHERE" material="saturnRing" SLICES="128" STACKS="4">
+                    <TRANSLATE x="-26.795049" y="0" z="-3.320445" />
+                    <ROTATE x="0.018558" y="0.953553" z="-0.300654" w="173.263248" />
+                    <SCALE x="1.74696" y="0.009705" z="1.74696" />
+                </geometry>
+                <geometry name="Mimas" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-27.212233" y="0" z="-1.778272" />
+                    <ROTATE x="0" y="1" z="0" w="254.862796" />
+                    <SCALE x="0.003303" y="0.003303" z="0.003303" />
+                </geometry>
+                <geometry name="Enceladus" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-25.294946" y="0" z="-1.542686" />
+                    <ROTATE x="0" y="1" z="0" w="310.158236" />
+                    <SCALE x="0.004202" y="0.004202" z="0.004202" />
+                </geometry>
+                <geometry name="Tethys" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-28.638109" y="0" z="-4.479182" />
+                    <ROTATE x="0" y="1" z="0" w="147.842304" />
+                    <SCALE x="0.008883" y="0.008883" z="0.008883" />
+                </geometry>
+                <geometry name="Dione" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-28.969214" y="0" z="-4.067649" />
+                    <ROTATE x="0" y="1" z="0" w="161.033478" />
+                    <SCALE x="0.009362" y="0.009362" z="0.009362" />
+                </geometry>
+                <geometry name="Rhea" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-27.937049" y="0" z="-2.119656" />
+                    <ROTATE x="0" y="1" z="0" w="226.437455" />
+                    <SCALE x="0.012738" y="0.012738" z="0.012738" />
+                </geometry>
+                <geometry name="Titan" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-28.110693" y="0" z="-4.176176" />
+                    <ROTATE x="0" y="1" z="0" w="146.958904" />
+                    <SCALE x="0.042912" y="0.042912" z="0.042912" />
+                </geometry>
+                <geometry name="Hyperion" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-25.417365" y="0" z="-1.488155" />
+                    <ROTATE x="0" y="1" z="0" w="306.939214" />
+                    <SCALE x="0.00225" y="0.00225" z="0.00225" />
+                </geometry>
+                <geometry name="Iapetus" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-27.668422" y="0" z="-1.350203" />
+                    <ROTATE x="0" y="1" z="0" w="246.093146" />
+                    <SCALE x="0.01226" y="0.01226" z="0.01226" />
+                </geometry>
+                <geometry name="Phoebe" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-26.657201" y="0" z="-1.599936" />
+                    <ROTATE x="0" y="1" z="0" w="274.580778" />
+                    <SCALE x="0.001775" y="0.001775" z="0.001775" />
+                </geometry>
+                <geometry name="Uranus" type="SPHERE" material="uranus" SLICES="48" STACKS="48">
+                    <TRANSLATE x="44.57567" y="0" z="26.777036" />
+                    <ROTATE x="0" y="1" z="0" w="329.006355" />
+                    <SCALE x="0.4227" y="0.4227" z="0.4227" />
+                </geometry>
+                <geometry name="UranusRings" type="SPHERE" material="uranusRing" SLICES="128" STACKS="4">
+                    <TRANSLATE x="44.57567" y="0" z="26.777036" />
+                    <ROTATE x="-0.921118" y="0.293797" z="-0.255394" w="273.316415" />
+                    <SCALE x="0.8454" y="0.004227" z="0.8454" />
+                </geometry>
+                <geometry name="Ariel" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="45.019039" y="0" z="27.238795" />
+                    <ROTATE x="0" y="1" z="0" w="313.836032" />
+                    <SCALE x="0.009648" y="0.009648" z="0.009648" />
+                </geometry>
+                <geometry name="Umbriel" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="45.362855" y="0" z="27.346659" />
+                    <ROTATE x="0" y="1" z="0" w="324.109728" />
+                    <SCALE x="0.009745" y="0.009745" z="0.009745" />
+                </geometry>
+                <geometry name="Titania" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="45.282263" y="0" z="27.413324" />
+                    <ROTATE x="0" y="1" z="0" w="317.996895" />
+                    <SCALE x="0.013148" y="0.013148" z="0.013148" />
+                </geometry>
+                <geometry name="Oberon" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="44.19687" y="0" z="27.749415" />
+                    <ROTATE x="0" y="1" z="0" w="248.716098" />
+                    <SCALE x="0.01269" y="0.01269" z="0.01269" />
+                </geometry>
+                <geometry name="Miranda" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="45.423577" y="0" z="26.820809" />
+                    <ROTATE x="0" y="1" z="0" w="357.044721" />
+                    <SCALE x="0.00393" y="0.00393" z="0.00393" />
+                </geometry>
+                <geometry name="Neptune" type="SPHERE" material="neptune" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-17.150394" y="0" z="-77.115913" />
+                    <ROTATE x="0" y="1" z="0" w="102.538383" />
+                    <SCALE x="0.411033" y="0.411033" z="0.411033" />
+                </geometry>
+                <geometry name="Triton" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-17.792619" y="0" z="-77.016738" />
+                    <ROTATE x="0" y="1" z="0" w="188.778447" />
+                    <SCALE x="0.022557" y="0.022557" z="0.022557" />
+                </geometry>
+                <geometry name="Nereid" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-16.787811" y="0" z="-77.939955" />
+                    <ROTATE x="0" y="1" z="0" w="66.250266" />
+                    <SCALE x="0.002833" y="0.002833" z="0.002833" />
+                </geometry>
+                <geometry name="Naiad" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-16.574023" y="0" z="-76.589594" />
+                    <ROTATE x="0" y="1" z="0" w="317.598934" />
+                    <SCALE x="0.00055" y="0.00055" z="0.00055" />
+                </geometry>
+                <geometry name="Thalassa" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-16.327425" y="0" z="-77.704826" />
+                    <ROTATE x="0" y="1" z="0" w="35.587349" />
+                    <SCALE x="0.000683" y="0.000683" z="0.000683" />
+                </geometry>
+                <geometry name="Despina" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-17.374864" y="0" z="-76.189426" />
+                    <ROTATE x="0" y="1" z="0" w="256.380781" />
+                    <SCALE x="0.00125" y="0.00125" z="0.00125" />
+                </geometry>
+                <geometry name="Galatea" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-16.811397" y="0" z="-76.461632" />
+                    <ROTATE x="0" y="1" z="0" w="297.389701" />
+                    <SCALE x="0.001467" y="0.001467" z="0.001467" />
+                </geometry>
+                <geometry name="Larissa" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-17.688608" y="0" z="-77.422098" />
+                    <ROTATE x="0" y="1" z="0" w="150.364774" />
+                    <SCALE x="0.001617" y="0.001617" z="0.001617" />
+                </geometry>
+                <geometry name="Proteus" type="SPHERE" material="moon" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-18.099542" y="0" z="-77.227571" />
+                    <ROTATE x="0" y="1" z="0" w="173.290497" />
+                    <SCALE x="0.0035" y="0.0035" z="0.0035" />
+                </geometry>
+                <geometry name="Pluto" type="SPHERE" material="pluto" SLICES="48" STACKS="48">
+                    <TRANSLATE x="-89.270799" y="0" z="32.491914" />
+                    <ROTATE x="0" y="1" z="0" w="200" />
+                    <SCALE x="0.0197" y="0.0197" z="0.0197" />
+                </geometry>
+            </scene>
+        </scenes>
+
+        <viewports>
+            <viewport name="MainViewport">
+                <CLEAR_COLOR r="0.0" g="0.0" b="0.0" />
+            </viewport>
+        </viewports>
+
+        <cameras>
+            <camera name="MainCamera">
+                <viewport name="MainViewport" />
+                <projection TYPE="PERSPECTIVE" FOV="60.0" NEAR="0.05" FAR="1000.0" />
+                <POSITION x="10" y="10" z="10" />
+                <LOOK_AT_POINT x="0" y="0" z="0" />
+                <UP x="0" y="1" z="0" />
+            </camera>
+        </cameras>
+
+        <materialLibs>
+            <materialLib filename="solar.mlib" />
+        </materialLibs>
+    </assets>
+
+    <pipelines>
+        <pipeline name="solar" default="true">
+            <pass class="default" name="pass1">
+                <scenes>
+                    <scene name="Solar" />
+                </scenes>
+                <camera name="MainCamera" />
+                <viewport name="MainViewport" />
+                <materialMaps>
+                    <map fromMaterial="sun" toLibrary="solar" toMaterial="sun" />
+                    <map fromMaterial="mercury" toLibrary="solar" toMaterial="mercury" />
+                    <map fromMaterial="venus" toLibrary="solar" toMaterial="venus" />
+                    <map fromMaterial="earth" toLibrary="solar" toMaterial="earth" />
+                    <map fromMaterial="moon" toLibrary="solar" toMaterial="moon" />
+                    <map fromMaterial="mars" toLibrary="solar" toMaterial="mars" />
+                    <map fromMaterial="jupiter" toLibrary="solar" toMaterial="jupiter" />
+                    <map fromMaterial="saturn" toLibrary="solar" toMaterial="saturn" />
+                    <map fromMaterial="saturnRing" toLibrary="solar" toMaterial="saturnRing" />
+                    <map fromMaterial="uranus" toLibrary="solar" toMaterial="uranus" />
+                    <map fromMaterial="uranusRing" toLibrary="solar" toMaterial="uranusRing" />
+                    <map fromMaterial="neptune" toLibrary="solar" toMaterial="neptune" />
+                    <map fromMaterial="pluto" toLibrary="solar" toMaterial="pluto" />
+                </materialMaps>
+            </pass>
+        </pipeline>
+    </pipelines>
+</project>

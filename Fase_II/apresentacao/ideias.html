@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>
+<title>Caravela: ideias para o utilizador</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* lista de ideias: uma secção por ideia, com três linhas fixas (ganha / como / exemplo) */
+:root {
+  --bg: #f5f7fa; --fg: #1b2433; --muted: #5a6577; --line: #d9dfe8;
+  --code-bg: #eaeef4; --accent: #1f5fa8; --tag-bg: #dde8f6;
+  --sans: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12161d; --fg: #e3e8ef; --muted: #98a3b3; --line: #2a323e;
+  --code-bg: #1b212b; --accent: #7fb0ec; --tag-bg: #1f3048; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #12161d; --fg: #e3e8ef; --muted: #98a3b3; --line: #2a323e;
+  --code-bg: #1b212b; --accent: #7fb0ec; --tag-bg: #1f3048; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 4rem; }
+main { max-width: 860px; margin: 0 auto; display: grid; gap: 2.5rem; }
+h1 { font-size: 1.9rem; font-weight: 600; margin: 0 0 .4rem; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 65ch; margin: 0; }
+.ideia { display: grid; gap: .7rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.ideia header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .7rem; }
+.ideia h2 { font-size: 1.3rem; font-weight: 600; margin: 0; }
+.tag { font: 500 .75rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); background: var(--tag-bg); padding: .15rem .55rem; border-radius: 4px; }
+dl { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem 1rem; margin: 0; }
+@media (max-width: 560px) { dl { grid-template-columns: minmax(0, 1fr); gap: .15rem; } dd { margin-bottom: .6rem; } }
+dt { font: 500 .75rem/1.9 var(--mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+dd { margin: 0; min-width: 0; }
+dd ul { margin: .3rem 0; padding-left: 1.2rem; }
+pre { margin: .3rem 0 0; background: var(--code-bg); border-radius: 6px; padding: .8rem 1rem; overflow-x: auto; }
+code { font: .86rem/1.5 var(--mono); }
+p code, dd > code { background: var(--code-bg); padding: 0 .3rem; border-radius: 3px; }
+.fim { padding-top: 1.8rem; border-top: 1px solid var(--line); display: grid; gap: .6rem; }
+.fim h2 { font-size: 1.3rem; font-weight: 600; margin: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; font-size: .85rem; color: var(--muted); }
+</style>
+<main>
+  <div>
+    <h1>Caravela: ideias para o utilizador</h1>
+    <p class="intro">Quatro ideias que usam o CFG e o grafo de dados para dar ao utilizador informação que o Nau não dá. Os exemplos são do nosso sistema solar.</p>
+  </div>
+
+  <section class="ideia">
+    <header><span class="tag">caminhos do CFG</span><h2>1. Escolher a cena</h2></header>
+    <dl>
+      <dt>Ganha</dt>
+      <dd>O utilizador vê todas as cenas que o programa pode dar e escolhe qual quer gerar para o Nau.</dd>
+      <dt>Como</dt>
+      <dd>Percorrer os caminhos do CFG. O XML do Nau não tem <code>if</code>, por isso o Nau recebe sempre uma só cena: é por isso que no Nau só aparecia uma.</dd>
+      <dt>Exemplo</dt>
+      <dd>Com <code>mostrar_luas</code> e <code>mostrar_aneis</code> há 4 cenas:
+<pre><code>cena 1: com luas e anéis   39 objetos
+cena 2: só luas            37 objetos
+cena 3: só anéis           12 objetos
+cena 4: só planetas        10 objetos</code></pre>
+      O Saturno sozinho tem 4 caminhos, mas no programa todo também há só 4 cenas, porque todos os planetas usam as mesmas duas variáveis.</dd>
+    </dl>
+  </section>
+
+  <section class="ideia">
+    <header><span class="tag">grafo de dados</span><h2>2. Limpeza: declarado e nunca usado</h2></header>
+    <dl>
+      <dt>Ganha</dt>
+      <dd>Lista do que não serve para nada e quanto se poupa ao tirá-lo.</dd>
+      <dt>Como</dt>
+      <dd>Grafo "quem usa quem" (passe → cena → template → material → textura). Começa no passe e segue as setas: o que não se alcança nunca é usado e não precisa de ir para o Nau.</dd>
+      <dt>Exemplo</dt>
+      <dd>No exemplo 4 da Fase I, a textura <code>eClouds</code> é declarada e nunca usada. A imagem <code>earthClouds.jpg</code> tem 829 KB que o Nau carregava para nada. Também apanha templates nunca chamados, câmaras e luzes que nenhum passe usa, e parâmetros de templates que não são usados.</dd>
+    </dl>
+  </section>
+
+  <section class="ideia">
+    <header><span class="tag">avisos antes do Nau</span><h2>3. Erros que o Nau esconde</h2></header>
+    <dl>
+      <dt>Ganha</dt>
+      <dd>No Nau a cena abre na mesma e o aviso fica perdido no log. A Caravela avisa antes de gerar.</dd>
+      <dt>Como</dt>
+      <dd>Verificações sobre o programa, usando os valores das variáveis (que nunca mudam).</dd>
+      <dt>Exemplo</dt>
+      <dd>
+        <div class="tbl"><table>
+          <thead><tr><th>Aviso</th><th>No Nau</th></tr></thead>
+          <tbody>
+            <tr><td>o ficheiro da textura não existe na pasta</td><td>textura errada ou a preto</td></tr>
+            <tr><td>condição sempre falsa (ex.: <code>mostrar_aneis = 0</code>)</td><td>o objeto nunca aparece</td></tr>
+            <tr><td>passe sem <code>lights</code> com materiais que precisam de luz</td><td>os planetas ficam pretos</td></tr>
+            <tr><td><code>scale (0, ...)</code></td><td>o objeto fica invisível</td></tr>
+            <tr><td><code>near</code> maior do que <code>far</code> na câmara</td><td>não se vê nada</td></tr>
+            <tr><td>lua com órbita menor do que o raio do planeta</td><td>a lua fica escondida dentro do planeta</td></tr>
+          </tbody>
+        </table></div>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="ideia">
+    <header><span class="tag">intervalos (NB08)</span><h2>4. Avisos com gamas de valores</h2></header>
+    <dl>
+      <dt>Ganha</dt>
+      <dd>Avisos sobre o que vai sair mal na imagem, por exemplo luas num círculo umas por cima das outras, antes de abrir o Nau.</dd>
+      <dt>Como</dt>
+      <dd>Análise de intervalos do NB08 (<i>abstract interpretation</i>). Cada número passa a ser um intervalo <code>[l, u]</code>:
+        <ul>
+          <li>o <code>i</code> de <code>for i in 0..n</code> vale <code>[0, n-1]</code>;</li>
+          <li>um parâmetro de template é a junção das chamadas: <code>[4,4] ⊔ [9,9] ⊔ [1,1] = [1, 9]</code>;</li>
+          <li>as contas seguem as regras da aula: <code>[l1,u1] + [l2,u2] = [l1+l2, u1+u2]</code>.</li>
+        </ul>
+        Verifica-se o pior caso. É uma sobre-aproximação: nunca deixa passar um problema real, mas pode dar falsos alarmes, por isso o aviso diz "podem".</dd>
+      <dt>Exemplo</dt>
+      <dd>Luas espalhadas num círculo:
+<pre><code>let n = 12;  let raio = 2;  let tam = 0.6;
+for i in 0..n {
+    sphere lua : cinzento {
+        rotate i * 360 / n around (0, 1, 0);
+        translate (raio, 0, 0);
+        scale (tam, tam, tam);
+    }
+}</code></pre>
+        Duas luas vizinhas ficam a <code>2 × raio × sen(180° / n)</code> ≈ 1,04 uma da outra, e duas luas ocupam <code>2 × tam</code> = 1,2:
+<pre><code>aviso: as 12 luas da linha 2 podem sobrepor-se
+       com raio = 2 cabem luas até tam = 0,52 (tam vale 0,6)</code></pre>
+        <div class="tbl"><table>
+          <thead><tr><th>Outros avisos</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td>cor fora de [0, 1]</td><td><code>rgb(i * 0.2, 0, 0)</code> com <code>i ∈ [0, 9]</code> dá <code>[0, 1.8]</code></td></tr>
+            <tr><td>divisão por zero</td><td><code>i * 360 / n</code> com <code>n ∈ [0, 5]</code></td></tr>
+            <tr><td><code>for</code> que nunca corre</td><td><code>for i in 0..n</code> com <code>n ∈ [0, 0]</code></td></tr>
+            <tr><td>tamanho zero ou negativo</td><td><code>scale (tam - 1, ...)</code> com <code>tam ∈ [0.5, 2]</code> dá <code>[-0.5, 1]</code></td></tr>
+          </tbody>
+        </table></div>
+      </dd>
+    </dl>
+  </section>
+
+  <section class="fim">
+    <h2>Resumo</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Ideia</th><th>Representação usada</th><th>Para o utilizador</th></tr></thead>
+      <tbody>
+        <tr><td>1. Escolher a cena</td><td>CFG (caminhos)</td><td>escolher</td></tr>
+        <tr><td>2. Limpeza</td><td>grafo de dados</td><td>otimizar</td></tr>
+        <tr><td>3. Erros que o Nau esconde</td><td>valores das variáveis + ficheiros</td><td>evitar surpresas no Nau</td></tr>
+        <tr><td>4. Avisos com gamas de valores</td><td>análise de intervalos (NB08)</td><td>ver problemas na imagem antes do Nau</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+</main>
+</body></html>

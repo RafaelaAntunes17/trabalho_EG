@@ -807,6 +807,7 @@ caravela/
   __main__.py         linha de comandos
 exemplos/             os programas de exemplo
 testes.py             doctests
+rascunhos/            versões antigas do relatório (não fazem parte da entrega)
 ```
 
 <a id="limitacoes"></a>

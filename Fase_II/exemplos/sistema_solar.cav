@@ -1,0 +1,203 @@
+project "Sistema Solar";
+
+// Passado para Caravela do projeto Nau em ../nau_sistema_solar (solar.xml + solar.mlib).
+// Os números (órbitas, distâncias, tamanhos) são os mesmos do projeto Nau.
+
+let mostrar_luas  = 1;   // 1 = com as luas, 0 = sem luas
+let mostrar_aneis = 1;   // 1 = com os anéis de Saturno e Úrano, 0 = sem anéis
+
+// ---------- texturas (pasta textures/ do projeto Nau) ----------
+texture sunmap          = "textures/sunmap.jpg"            mipmap;
+texture mercurymap      = "textures/mercurymap.jpg"        mipmap;
+texture venusmap        = "textures/venusmap.jpg"          mipmap;
+texture earthDay        = "textures/earthDay.jpg"          mipmap;
+texture earthSpec       = "textures/earthSpec.jpg"         mipmap;
+texture earthLights     = "textures/earthLights.jpg"       mipmap;
+texture earthClouds     = "textures/earthClouds.jpg"       mipmap;
+texture mars_1k_color   = "textures/mars_1k_color.jpg"     mipmap;
+texture jupitermap      = "textures/jupitermap.jpg"        mipmap;
+texture saturnmap       = "textures/saturnmap.jpg"         mipmap;
+texture uranusmap       = "textures/uranusmap.jpg"         mipmap;
+texture neptunemap      = "textures/neptunemap.jpg"        mipmap;
+texture plutomap1k      = "textures/plutomap1k.jpg"        mipmap;
+texture moonmap1k       = "textures/moonmap1k.jpg"         mipmap;
+texture saturnringcolor = "textures/saturnringcolor.jpg"   mipmap;
+texture uranus_ring     = "textures/uranus_ring.png"       mipmap;
+
+// ---------- materiais: cada corpo com a sua textura ----------
+material sol          { lighting none;       layer day sunmap; }   // o Sol não recebe luz
+material mercurio     { lighting per_vertex; layer day mercurymap; }
+material venus        { lighting per_vertex; layer day venusmap; }
+material marte        { lighting per_vertex; layer day mars_1k_color; }
+material jupiter      { lighting per_vertex; layer day jupitermap; }
+material saturno      { lighting per_vertex; layer day saturnmap; }
+material urano        { lighting per_vertex; layer day uranusmap; }
+material neptuno      { lighting per_vertex; layer day neptunemap; }
+material plutao       { lighting per_vertex; layer day plutomap1k; }
+material lunar        { lighting per_vertex; layer day moonmap1k; }
+material anel_saturno { lighting per_vertex; layer day saturnringcolor; }
+material anel_urano   { lighting per_vertex; layer day uranus_ring; }
+material terra {                         // como na aula 3: dia, mar a brilhar, luzes à noite e nuvens
+    lighting phong { shininess 64; }
+    layer day      earthDay;
+    layer specular earthSpec;
+    layer night    earthLights;
+    layer clouds   earthClouds;
+}
+
+// ---------- templates ----------
+
+// uma lua, na sua órbita à volta do planeta (o planeta é posto pela chamada do template)
+template lua(ang: num, dist: num, tam: num) {
+    sphere l : lunar {
+        rotate    ang around (0, 1, 0);
+        translate (dist, 0, 0);
+        scale     (tam, tam, tam);
+    }
+}
+
+// anéis: uma esfera achatada e inclinada, com raio exterior raio (em raios do planeta)
+template anel(inclinacao: num, raio: num, mat: material) {
+    sphere a : mat {
+        rotate inclinacao around (1, 0, 0);
+        scale  (raio, 0.01, raio);
+    }
+}
+
+// terra e as suas luas (tudo relativo ao planeta)
+template planeta_terra() {
+    sphere corpo : terra;
+    if mostrar_luas == 1 {
+        lua(224.66, 1.8561, 0.27272);           // Moon
+    }
+}
+
+// jupiter e as suas luas (tudo relativo ao planeta)
+template planeta_jupiter() {
+    sphere corpo : jupiter;
+    if mostrar_luas == 1 {
+        lua(25.63, 2.4262, 0.02606);            // Io
+        lua(122.76, 2.4507, 0.02233);           // Europa
+        lua(174.37, 2.2032, 0.03764);           // Ganymede
+        lua(16.56, 2.293, 0.03448);             // Callisto
+    }
+}
+
+// saturno e as suas luas e anéis (tudo relativo ao planeta)
+template planeta_saturno() {
+    sphere corpo : saturno;
+    if mostrar_luas == 1 {
+        lua(81.93, 1.6461, 0.0034);             // Mimas
+        lua(137.22, 2.3967, 0.00433);           // Enceladus
+        lua(334.91, 2.2431, 0.00915);           // Tethys
+        lua(348.1, 2.3688, 0.00965);            // Dione
+        lua(53.5, 1.7074, 0.01313);             // Rhea
+        lua(334.02, 1.6171, 0.04422);           // Titan
+        lua(134, 2.362, 0.00232);               // Hyperion
+        lua(73.16, 2.2206, 0.01263);            // Iapetus
+        lua(101.64, 1.7784, 0.00183);           // Phoebe
+    }
+    if mostrar_aneis == 1 {
+        anel(35, 1.8, anel_saturno);
+    }
+}
+
+// urano e as suas luas e anéis (tudo relativo ao planeta)
+template planeta_urano() {
+    sphere corpo : urano;
+    if mostrar_luas == 1 {
+        lua(344.83, 1.5144, 0.02283);           // Ariel
+        lua(355.1, 2.2987, 0.02305);            // Umbriel
+        lua(348.99, 2.2495, 0.03111);           // Titania
+        lua(279.71, 2.4688, 0.03002);           // Oberon
+        lua(28.04, 2.0086, 0.0093);             // Miranda
+    }
+    if mostrar_aneis == 1 {
+        anel(82, 2, anel_urano);
+    }
+}
+
+// neptuno e as suas luas (tudo relativo ao planeta)
+template planeta_neptuno() {
+    sphere corpo : neptuno;
+    if mostrar_luas == 1 {
+        lua(86.24, 1.581, 0.05488);             // Triton
+        lua(323.71, 2.1903, 0.00689);           // Nereid
+        lua(215.06, 1.8989, 0.00134);           // Naiad
+        lua(293.05, 2.462, 0.00166);            // Thalassa
+        lua(153.84, 2.3193, 0.00304);           // Despina
+        lua(194.85, 1.7928, 0.00357);           // Galatea
+        lua(47.83, 1.5065, 0.00393);            // Larissa
+        lua(70.75, 2.3251, 0.00852);            // Proteus
+    }
+}
+
+// ---------- cena ----------
+scene sistema_solar {
+    sphere sol : sol { scale (3, 3, 3); }
+    sphere mercurio : mercurio {
+        rotate    305.3219 around (0, 1, 0);
+        translate (4, 0, 0);
+        scale     (0.0407, 0.0407, 0.0407);
+    }
+    sphere venus : venus {
+        rotate    87.9022 around (0, 1, 0);
+        translate (5, 0, 0);
+        scale     (0.1009, 0.1009, 0.1009);
+    }
+    planeta_terra() {
+        rotate    111.1952 around (0, 1, 0);
+        translate (5.5, 0, 0);
+        scale     (0.1062, 0.1062, 0.1062);
+    }
+    sphere marte : marte {
+        rotate    339.11 around (0, 1, 0);
+        translate (7, 0, 0);
+        scale     (0.0565, 0.0565, 0.0565);
+    }
+    planeta_jupiter() {
+        rotate    249.9489 around (0, 1, 0);
+        translate (16, 0, 0);
+        scale     (1.1652, 1.1652, 1.1652);
+    }
+    planeta_saturno() {
+        rotate    172.9359 around (0, 1, 0);
+        translate (27, 0, 0);
+        scale     (0.9705, 0.9705, 0.9705);
+    }
+    planeta_urano() {
+        rotate    329.0064 around (0, 1, 0);
+        translate (52, 0, 0);
+        scale     (0.4227, 0.4227, 0.4227);
+    }
+    planeta_neptuno() {
+        rotate    102.5384 around (0, 1, 0);
+        translate (79, 0, 0);
+        scale     (0.411, 0.411, 0.411);
+    }
+    sphere plutao : plutao {
+        rotate    200 around (0, 1, 0);
+        translate (95, 0, 0);
+        scale     (0.0197, 0.0197, 0.0197);
+    }
+}
+
+// ---------- câmara, luz e passe ----------
+camera cam {
+    position (10, 10, 10);
+    look_at  (0, 0, 0);
+    near     0.05;
+    far      1000;
+    fov      60;
+}
+
+// no Nau a luz sai do Sol (na origem); a Caravela só tem luzes direcionais
+light sol_luz directional { direction (-1, -1, -1); }
+
+background black;
+
+pass render {
+    draw   sistema_solar;
+    camera cam;
+    lights sol_luz;
+}

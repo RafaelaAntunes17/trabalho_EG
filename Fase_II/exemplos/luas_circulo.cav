@@ -1,0 +1,32 @@
+project "Luas em circulo";
+
+// Exemplo para a análise de intervalos (tarefa 2): n luas espalhadas num círculo à volta
+// de um planeta. Com estes números, as luas ficam umas por cima das outras:
+// duas vizinhas estão a 2 × raio × sen(180° / n) ≈ 1.04, e cada uma ocupa 2 × tam = 1.2.
+
+let n    = 12;     // quantas luas
+let raio = 2;      // distância das luas ao centro
+let tam  = 0.6;    // tamanho de cada lua
+
+material cinzento { diffuse rgb(0.6, 0.6, 0.6); lighting per_vertex; }
+material azul     { diffuse rgb(0.1, 0.3, 0.8); lighting per_vertex; }
+
+scene luas {
+    sphere planeta : azul;
+    for i in 0..n {
+        sphere lua : cinzento {
+            rotate    i * 360 / n around (0, 1, 0);
+            translate (raio, 0, 0);
+            scale     (tam, tam, tam);
+        }
+    }
+}
+
+camera cam { position (0, 6, 6); look_at (0, 0, 0); }
+light sol directional { direction (1, -1, -1); }
+
+pass render {
+    draw   luas;
+    camera cam;
+    lights sol;
+}

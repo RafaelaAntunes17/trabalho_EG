@@ -1,0 +1,75 @@
+<?xml version="1.0" ?>
+<project name="Mini" width="1080" height="720">
+    <assets>
+        <scenes>
+            <scene name="sistema">
+                <geometry name="sol" type="SPHERE" material="sol" SLICES="48" STACKS="48">
+                    <TRANSLATE x="0" y="0" z="0" />
+                    <ROTATE x="0" y="1" z="0" w="0" />
+                    <SCALE x="2" y="2" z="2" />
+                </geometry>
+                <geometry name="planeta_corpo" type="SPHERE" material="terra" SLICES="48" STACKS="48">
+                    <TRANSLATE x="4.242641" y="0" z="-4.242641" />
+                    <ROTATE x="0" y="1" z="0" w="45" />
+                    <SCALE x="0.5" y="0.5" z="0.5" />
+                </geometry>
+                <geometry name="planeta_lua_1" type="SPHERE" material="lunar" SLICES="48" STACKS="48">
+                    <TRANSLATE x="4.949747" y="0" z="-4.949747" />
+                    <ROTATE x="0" y="1" z="0" w="45" />
+                    <SCALE x="0.1" y="0.1" z="0.1" />
+                </geometry>
+                <geometry name="planeta_lua_2" type="SPHERE" material="lunar" SLICES="48" STACKS="48">
+                    <TRANSLATE x="3.276715" y="0" z="-4.50146" />
+                    <ROTATE x="0" y="1" z="0" w="165" />
+                    <SCALE x="0.1" y="0.1" z="0.1" />
+                </geometry>
+                <geometry name="planeta_lua_3" type="SPHERE" material="lunar" SLICES="48" STACKS="48">
+                    <TRANSLATE x="4.50146" y="0" z="-3.276715" />
+                    <ROTATE x="0" y="1" z="0" w="285" />
+                    <SCALE x="0.1" y="0.1" z="0.1" />
+                </geometry>
+            </scene>
+        </scenes>
+        <viewports>
+            <viewport name="MainViewport">
+                <CLEAR_COLOR r="0" g="0" b="0" />
+            </viewport>
+        </viewports>
+        <cameras>
+            <camera name="cam">
+                <viewport name="MainViewport" />
+                <POSITION x="0" y="6" z="10" />
+                <LOOK_AT_POINT x="2" y="0" z="0" />
+                <FOV value="60" />
+            </camera>
+        </cameras>
+        <lights>
+            <light name="luz">
+                <DIRECTION x="-1" y="-0.5" z="-1" />
+                <COLOR r="1" g="1" b="1" />
+            </light>
+        </lights>
+        <materialLibs>
+            <materialLib filename="mini.mlib" />
+        </materialLibs>
+    </assets>
+    <pipelines>
+        <pipeline name="mini" default="true">
+            <pass class="default" name="render">
+                <scenes>
+                    <scene name="sistema" />
+                </scenes>
+                <camera name="cam" />
+                <viewport name="MainViewport" />
+                <lights>
+                    <light name="luz" />
+                </lights>
+                <materialMaps>
+                    <map fromMaterial="sol" toLibrary="mini" toMaterial="sol" />
+                    <map fromMaterial="terra" toLibrary="mini" toMaterial="terra" />
+                    <map fromMaterial="lunar" toLibrary="mini" toMaterial="lunar" />
+                </materialMaps>
+            </pass>
+        </pipeline>
+    </pipelines>
+</project>

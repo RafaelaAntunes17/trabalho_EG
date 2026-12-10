@@ -3,3 +3,4 @@ networkx>=3.0
 pydot>=2.0
 graphviz>=0.20
 lark-ag @ git+https://github.com/nmacedo/LarkAG.git@ag-soundness-fixes
+numpy

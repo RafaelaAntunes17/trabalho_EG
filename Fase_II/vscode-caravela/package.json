@@ -1,7 +1,7 @@
 {
-  "name": "nb09-toy-language-no-lsp",
-  "displayName": "NB09 Toy Language (without LSP)",
-  "description": "TextMate highlighting and Python/Lark diagnostics for the NB09 toy language.",
+  "name": "caravela-language",
+  "displayName": "Caravela",
+  "description": "Syntax highlighting, diagnostics and outline for Caravela.",
   "version": "0.0.1",
   "publisher": "course-demo",
   "engines": {
@@ -44,13 +44,13 @@
       }
     ],
     "configuration": {
-      "title": "NB09 Toy Language",
+      "title": "Caravela",
       "properties": {
-        "nb09.pythonPath": {
-          "type": "string",
-          "default": "python3",
-          "description": "Python executable with Lark installed."
-        }
+        "caravela.pythonPath": {
+        "type": "string",
+        "default": "python",
+        "description": "Python executable with the Fase_I requirements installed."
+       }
       }
     }
   }

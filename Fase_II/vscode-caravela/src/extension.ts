@@ -72,7 +72,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 // Both editor features use the same one-shot protocol: text in, JSON out.
 function runAnalyzer(document: vscode.TextDocument, context: vscode.ExtensionContext, args: string[] = []): Promise<string> {
-  const pythonPath = vscode.workspace.getConfiguration("nb09").get<string>("pythonPath", "python3");
+  const pythonPath = vscode.workspace.getConfiguration("caravela").get<string>("pythonPath", "python");
   const analyzerPath = context.asAbsolutePath("core/frontend.py");
   return new Promise((resolve, reject) => {
     const process = spawn(pythonPath, [analyzerPath, ...args]);

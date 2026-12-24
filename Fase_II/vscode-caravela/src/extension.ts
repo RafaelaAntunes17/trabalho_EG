@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 import { spawn } from "node:child_process";
 import { setTimeout, clearTimeout } from "node:timers";
+import { instance } from "@viz-js/viz";
 
 // Records emitted by the shared Python/Lark front end. Source positions are one-based.
 interface PythonDiagnostic {
@@ -35,6 +36,14 @@ export function activate(context: vscode.ExtensionContext) {
   const diagnostics = vscode.languages.createDiagnosticCollection(languageId);
   const pending = new Map<string, ReturnType<typeof setTimeout>>();
   context.subscriptions.push(diagnostics);
+ context.subscriptions.push(
+  vscode.commands.registerCommand(
+    "caravela.showCFG", () => showGraph(context, "cfg"),
+  ),
+  vscode.commands.registerCommand(
+    "caravela.showDFG", () => showGraph(context, "dfg"),
+  ),
+);
 
   // Debounce edits so each keystroke does not launch a new Python process.
   function scheduleAnalysis(document: vscode.TextDocument) {
@@ -117,7 +126,7 @@ async function analyzeDocument(document: vscode.TextDocument, context: vscode.Ex
       const diagnostic = new vscode.Diagnostic(
         new vscode.Range(start, end),
         item.message,
-        item.severity === "warning" ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error,
+        item.severity === "warning" ? vscode.DiagnosticSeverity.Warning : item.severity === "info" ? vscode.DiagnosticSeverity.Information :  vscode.DiagnosticSeverity.Error,
       );
       diagnostic.source = `Caravela ${item.phase}`;
       diagnostic.code = item.code;
@@ -126,5 +135,103 @@ async function analyzeDocument(document: vscode.TextDocument, context: vscode.Ex
     collection.set(document.uri, converted);
   } catch (error) {
     vscode.window.showErrorMessage(`Caravela analyzer failed: ${String(error)}`);
+  }
+}
+async function generateNau(context: vscode.ExtensionContext) {
+  const document = vscode.window.activeTextEditor?.document;
+
+  if (!document || document.languageId !== languageId) {
+    vscode.window.showErrorMessage("Open a Caravela (.cav) file first.");
+    return;
+  }
+
+  if (document.isUntitled || document.uri.scheme !== "file") {
+    vscode.window.showErrorMessage("Save the Caravela file first.");
+    return;
+  }
+
+  if (!(await document.save())) return;
+
+  const pythonPath = vscode.workspace
+    .getConfiguration("caravela")
+    .get<string>("pythonPath", "python");
+
+  const backend = vscode.Uri.joinPath(context.extensionUri, "..");
+
+  const terminal = vscode.window.createTerminal({
+    name: "Caravela: Generate Nau",
+    shellPath: pythonPath,
+    shellArgs: [
+      "-i", "-X", "utf8",
+      vscode.Uri.joinPath(backend, "transformacao.py").fsPath,
+      document.uri.fsPath,
+    ],
+    cwd: backend.fsPath,
+  });
+
+  terminal.show();
+}
+
+async function showGraph(
+  context: vscode.ExtensionContext,
+  kind: "cfg" | "dfg",
+) {
+  const document = vscode.window.activeTextEditor?.document;
+
+  if (!document || document.languageId !== languageId) {
+    vscode.window.showErrorMessage("Open a Caravela (.cav) file first.");
+    return;
+  }
+
+  try {
+    const graphs = JSON.parse(
+      await runAnalyzer(document, context, [`--${kind}`]),
+    ) as Array<{ name: string; dot: string }>;
+
+    if (graphs.length === 0) {
+      vscode.window.showInformationMessage("No graphs in this program.");
+      return;
+    }
+
+    const choices = graphs.map(graph => ({
+      label: graph.name,
+      dot: graph.dot,
+    }));
+
+    const selected = choices.length === 1
+      ? choices[0]
+      : await vscode.window.showQuickPick(choices, {
+          placeHolder: "Choose a graph",
+        });
+
+    if (!selected) return;
+
+    const renderer = await instance();
+    const svg = renderer.renderString(selected.dot, { format: "svg" });
+
+    const panel = vscode.window.createWebviewPanel(
+      "caravelaGraph",
+      `${kind.toUpperCase()}: ${selected.label}`,
+      vscode.ViewColumn.Beside,
+      { enableScripts: false },
+    );
+
+    panel.webview.html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline';">
+  <style>
+    body { background: white; padding: 16px; }
+    svg { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>${svg}</body>
+</html>`;
+  } catch (error) {
+    vscode.window.showErrorMessage(
+      `Caravela graph failed: ${String(error)}`,
+    );
   }
 }

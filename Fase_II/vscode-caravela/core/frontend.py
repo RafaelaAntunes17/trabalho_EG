@@ -4,8 +4,6 @@ from dataclasses import asdict, dataclass
 import json
 import sys
 from pathlib import Path
-
-
 from lark import Lark
 from lark.exceptions import UnexpectedCharacters, UnexpectedToken
 
@@ -14,6 +12,13 @@ from lark.exceptions import UnexpectedCharacters, UnexpectedToken
 # Find Fase_I relative to this file.
 FASE_I = Path(__file__).resolve().parents[3] / "Fase_I"
 sys.path.insert(0, str(FASE_I))
+FASE_II = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(FASE_II))
+
+from diagnostico import analyze as backend_errors
+from analise import analisar as backend_warnings
+from cfg import extract_cfgs, to_dot as cfg_to_dot
+from dfg import extract_dfg, nunca_usados, to_dot as dfg_to_dot
 
 
 # Use our group's Caravela parser.
@@ -78,23 +83,11 @@ def outline_symbol(tree, name):
     }
 
 def analyze(text):
-    tree, diagnostics = parse_document(text)
-    if diagnostics:
-        return diagnostics
+    errors = backend_errors(text)
+    if errors:
+        return errors
 
-    try:
-        analisar(text)
-        return []
-    except ContextConditionError as error:
-        return [Diagnostic(
-            message=str(error),
-            line=1,
-            column=1,
-            end_line=1,
-            end_column=1,
-            phase="semantic",
-            code="context-condition",
-        )]
+    return backend_warnings(text)
 
 
 def document_symbols(text):
@@ -120,13 +113,36 @@ def document_symbols(text):
 
     return symbols
 
+def document_graphs(text, kind):
+    errors = backend_errors(text)
+    if errors:
+        raise ValueError(errors[0].message)
+
+    if kind == "cfg":
+        return [
+            {"name": name, "dot": cfg_to_dot(graph)}
+            for name, graph in extract_cfgs(text).items()
+        ]
+
+    graph = extract_dfg(text)
+    return [{
+        "name": "Data Flow Graph",
+        "dot": dfg_to_dot(graph, destacar=nunca_usados(graph)),
+    }]
 
 def main():
     text = sys.stdin.read()
-    if "--symbols" in sys.argv[1:]:
-        print(json.dumps(document_symbols(text)))
+
+    if "--cfg" in sys.argv[1:]:
+        result = document_graphs(text, "cfg")
+    elif "--dfg" in sys.argv[1:]:
+        result = document_graphs(text, "dfg")
+    elif "--symbols" in sys.argv[1:]:
+        result = document_symbols(text)
     else:
-        print(json.dumps([diagnostic.to_dict() for diagnostic in analyze(text)]))
+        result = [d.to_dict() for d in analyze(text)]
+
+    print(json.dumps(result))
 
 
 if __name__ == "__main__":

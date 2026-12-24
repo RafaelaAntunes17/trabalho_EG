@@ -18,11 +18,25 @@
     "compile": "tsc -p ./"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "@types/vscode": "^1.100.0",
-    "typescript": "^5.8.3",
-    "@types/node": "^22.0.0"
+    "typescript": "^5.8.3"
   },
   "contributes": {
+    "commands": [
+     {
+    "command": "caravela.generateNau",
+    "title": "Caravela: Generate Nau Project"
+     },
+     {
+    "command": "caravela.showCFG",
+    "title": "Caravela: Show Control Flow Graph"
+     },
+     {
+    "command": "caravela.showDFG",
+    "title": "Caravela: Show Data Flow Graph"
+     }
+    ],
     "languages": [
       {
         "id": "caravela",
@@ -47,11 +61,14 @@
       "title": "Caravela",
       "properties": {
         "caravela.pythonPath": {
-        "type": "string",
-        "default": "python",
-        "description": "Python executable with the Fase_I requirements installed."
-       }
+          "type": "string",
+          "default": "python",
+          "description": "Python executable with the Fase_I requirements installed."
+        }
       }
     }
+  },
+  "dependencies": {
+    "@viz-js/viz": "^3.32.0"
   }
 }
